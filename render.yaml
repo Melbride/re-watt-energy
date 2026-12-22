@@ -40,7 +40,7 @@ services:
     name: rewatt-marketplace
     runtime: static
     plan: free
-    rootDir: frontend
+    rootDir: backend/frontend
     buildCommand: npm ci && npm run build
     staticPublishPath: dist
     envVars:

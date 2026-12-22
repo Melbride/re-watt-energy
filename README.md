@@ -28,11 +28,11 @@ uvicorn app.main:app --reload
 In a separate second terminal, start the frontend from the repository root:
 
 ```powershell
-cd frontend
+cd backend/frontend
 npm ci
-npm run dev
+npm run dev -- --port 5174
 ```
 
-Open `http://localhost:5173` to explore the app. The API runs at `http://localhost:8000`; browse its interactive docs at `http://localhost:8000/docs` or see [`API.md`](API.md). The AI service in `ai-service/` is optional and requires its own environment setup and Groq API key.
+Open `http://localhost:5174` to explore the app. The API runs at `http://localhost:8000`; browse its interactive docs at `http://localhost:8000/docs` or see [`API.md`](API.md). The AI service in `ai-service/` is optional and requires its own environment setup and Groq API key.
 
-Copy settings from the `.env.example` files as needed. Keep actual credentials in local `.env` files and out of Git. The Render Blueprint configures the backend, frontend, and PostgreSQL database; the AI service is deployed separately.
+Copy settings from the `.env.example` files as needed. Keep actual credentials in local `.env` files and out of Git. The Render Blueprint deploys `backend/frontend/` as the static site and `backend/` as the API; the AI service is deployed separately.
