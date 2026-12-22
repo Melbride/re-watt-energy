@@ -12,6 +12,7 @@ import {
   Transaction,
   User,
 } from "./api";
+import "./landing.css";
 
 type View = "overview" | "supply" | "listings" | "requirements" | "matches" | "transactions" | "admin" | "requirement-detail";
 
@@ -575,125 +576,115 @@ function Landing(props: {
   error: string;
   setError: (value: string) => void;
 }) {
+  const startAs = (role: "supplier" | "buyer") => {
+    props.setRole(role);
+    props.setAuthMode("register");
+    props.setShowAuth(true);
+  };
+  const exampleSupplies = [400, 300, 600, 500, 350];
+
   return (
     <div className="landing">
       <header className="landing-nav">
         <a className="brand" href="#">
-          <span className="brand-mark">R</span>
-          <span>re-watt<span className="brand-period">.</span></span>
+          <span className="brand-mark">T</span>
+          <span>TAI<span className="brand-period">.</span></span>
         </a>
         <nav className="landing-links">
           <a href="#how-it-works">How it works</a>
-          <a href="#marketplace">Marketplace</a>
-          <button className="button button-outline button-small" onClick={() => { props.setAuthMode("login"); props.setShowAuth(true); }}>
+          <button className="button button-small lp-login" onClick={() => { props.setAuthMode("login"); props.setShowAuth(true); }}>
             Log in
           </button>
-          <button className="button button-dark button-small" onClick={() => { props.setAuthMode("register"); props.setShowAuth(true); }}>
-            Join the marketplace <span>↗</span>
+          <button className="button button-outline button-small" onClick={() => { props.setAuthMode("register"); props.setShowAuth(true); }}>
+            Join the marketplace
           </button>
         </nav>
       </header>
 
       {props.error && <div className="landing-error">{props.error}<button onClick={() => props.setError("")}>×</button></div>}
 
-      <section className="hero">
-        <div className="hero-copy">
-          <div className="eyebrow"><span className="live-dot" /> KENYA'S MATERIAL MARKETPLACE</div>
-          <h1>Small supplies.<br />One <em>market.</em></h1>
-          <p className="hero-description">
-            We bring fragmented material supply together, so useful resources reach the businesses that need them.
-          </p>
-          <div className="hero-actions">
-            <button className="button button-dark button-large" onClick={() => { props.setRole("supplier"); props.setAuthMode("register"); props.setShowAuth(true); }}>
-              I have materials <span>↗</span>
-            </button>
-            <button className="button button-outline button-large" onClick={() => { props.setRole("buyer"); props.setAuthMode("register"); props.setShowAuth(true); }}>
-              I need materials <span>↗</span>
-            </button>
-          </div>
-          <div className="hero-trust">
-            <div className="trust-avatars"><i>W</i><i>K</i><i>M</i></div>
-            <span>Connecting local supply to real demand</span>
-          </div>
-        </div>
-        <div className="hero-art" aria-label="Illustration of material supply being aggregated">
-          <div className="art-orbit orbit-one" />
-          <div className="art-orbit orbit-two" />
-          <div className="orbit-label label-top">LOCAL MATERIAL <span>↘</span></div>
-          <div className="supply-card supply-one"><span className="supply-icon">♧</span><span><b>Supplier supply</b><small>Material, condition, location</small></span></div>
-          <div className="supply-card supply-two"><span className="supply-icon icon-coral">⌕</span><span><b>Buyer demand</b><small>Requirements from businesses</small></span></div>
-          <div className="aggregate-core"><span className="core-spark">✳</span><b>TAI</b><small>SUPPLY + DEMAND</small><span className="core-sub">READY TO CONNECT</span></div>
-          <div className="supply-card supply-three"><span className="supply-icon icon-gold">↗</span><span><b>Shared market</b><small>Clearer opportunities</small></span></div>
-          <div className="orbit-label label-bottom">CONNECTED MARKET <span>↗</span></div>
-          <div className="art-decoration leaf-shape">✳</div>
+      <section className="lp-hero">
+        <div className="eyebrow lp-eyebrow"><span className="live-dot" /> KENYA'S RENEWABLE ENERGY MATERIAL MARKETPLACE</div>
+        <h1>Small supplies.<br />One market.<br /><em>Real demand.</em></h1>
+        <p className="lp-hero-text">
+          TAI connects suppliers with businesses that need materials — bringing fragmented supply together so larger demand can be met.
+        </p>
+        <div className="lp-hero-actions">
+          <button className="button button-dark button-large" onClick={() => startAs("supplier")}>I HAVE MATERIAL</button>
+          <button className="button button-dark button-large" onClick={() => startAs("buyer")}>I NEED MATERIAL</button>
         </div>
       </section>
 
-      <section className="proof-strip">
-        <div><strong>Small supplies.</strong><span>Collected from local suppliers.</span></div>
-        <div><strong>One market.</strong><span>Connected to real demand.</span></div>
-        <div><strong>Clear next steps.</strong><span>List, discover, connect.</span></div>
-        <div className="proof-mark">TAI <span>TRUSTED AGGREGATION & INTELLIGENCE</span></div>
-      </section>
-
-      <section className="how-section" id="how-it-works">
-        <div className="section-kicker">HOW TAI WORKS</div>
-        <div className="section-heading">
-          <h2>From what you have<br /><em>to what businesses need.</em></h2>
+      <section className="lp-section" id="how-it-works">
+        <div className="lp-section-head">
+          <h2>From material to market.</h2>
+          <p>A simple path from what you have to what businesses need.</p>
         </div>
-        <div className="steps">
+        <div className="lp-steps">
           {[
-            ["01", "List", "Tell us what material you have."],
-            ["02", "Discover", "See businesses looking for it."],
-            ["03", "Aggregate", "TAI brings fragmented supply together."],
-            ["04", "Connect & transact", "Suppliers and buyers complete the transaction."],
+            ["01", "LIST", "Tell us what material you have."],
+            ["02", "MATCH", "TAI finds compatible supply and demand."],
+            ["03", "AGGREGATE & CONNECT", "Small supplies come together to meet real requirements."],
           ].map(([number, title, detail]) => (
-            <article className="step-card" key={number}>
-              <span className="step-number">{number}</span><span className="step-arrow">↗</span>
-              <h3>{title}</h3><p>{detail}</p>
+            <article className="lp-step" key={number}>
+              <span className="lp-step-number">{number}</span>
+              <h3>{title}</h3>
+              <p>{detail}</p>
             </article>
           ))}
         </div>
       </section>
 
-      <section className="aggregation-story">
-        <div className="section-kicker">SMALL SUPPLIES. ONE MARKET. REAL DEMAND.</div>
-        <h2>TAI brings scattered supply into view.</h2>
-        <div className="aggregation-equation">
-          <div className="equation-supplies"><strong>Local suppliers</strong><span>→</span><strong>TAI marketplace</strong><span>→</span><strong>Business buyers</strong></div>
-          <div className="equation-arrow">↓</div>
-          <strong className="equation-total">Connect with clarity</strong>
-          <div className="equation-arrow">↓</div>
-          <span>Real quantities and match results come from the backend after you sign in.</span>
+      <section className="lp-section">
+        <div className="lp-section-head">
+          <h2>Small supplies can meet big demand.</h2>
+          <p>One supplier may not have enough material. Together, compatible suppliers can meet a real business requirement.</p>
+        </div>
+        <div className="lp-example">
+          <div className="lp-example-tag">Small supply</div>
+          <div className="lp-chips">
+            {exampleSupplies.map((kg, index) => (
+              <span className="lp-chip-group" key={index}>
+                {index > 0 && <span className="lp-plus">+</span>}
+                <span className="lp-chip">{kg.toLocaleString()} kg</span>
+              </span>
+            ))}
+          </div>
+          <div className="lp-down">↓</div>
+          <div className="lp-example-line"><strong>2,150 kg</strong> available</div>
+          <div className="lp-down">↓</div>
+          <div className="lp-example-line">Business needs <strong>2,000 kg</strong></div>
+          <div className="lp-down">↓</div>
+          <div className="lp-result">✓ Requirement met</div>
+        </div>
+        <p className="lp-example-note">TAI aggregates fragmented supply so businesses can access commercially useful quantities.</p>
+      </section>
+
+      <section className="lp-section">
+        <div className="lp-section-head">
+          <h2>Who is TAI for?</h2>
+        </div>
+        <div className="lp-audience">
+          <article className="lp-audience-card lp-audience-dark">
+            <h3>I HAVE MATERIAL</h3>
+            <p>For farmers, small producers, and businesses with agricultural residues or other recoverable materials.</p>
+            <button className="button lp-btn-light" onClick={() => startAs("supplier")}>List your material</button>
+          </article>
+          <article className="lp-audience-card">
+            <h3>I NEED MATERIAL</h3>
+            <p>For biomass processors, briquette producers, pellet producers, and other businesses looking for material.</p>
+            <button className="button button-dark" onClick={() => startAs("buyer")}>Post a requirement</button>
+          </article>
         </div>
       </section>
 
-      <section className="audience-section">
-        <div className="section-kicker">WHO IS TAI FOR?</div>
-        <div className="audience-grid">
-          <article className="audience-card">
-            <span className="audience-icon">♧</span>
-            <h2>I have material</h2>
-            <p>For farmers, small producers, and businesses with recoverable materials.</p>
-            <button className="button button-dark" onClick={() => { props.setRole("supplier"); props.setAuthMode("register"); props.setShowAuth(true); }}>List your material <span>↗</span></button>
-          </article>
-          <article className="audience-card audience-card-light">
-            <span className="audience-icon">⌕</span>
-            <h2>I need material</h2>
-            <p>For biomass processors, briquette producers, pellet manufacturers, and buyers.</p>
-            <button className="button button-outline" onClick={() => { props.setRole("buyer"); props.setAuthMode("register"); props.setShowAuth(true); }}>Post a requirement <span>↗</span></button>
-          </article>
+      <footer className="lp-footer">
+        <div className="lp-footer-brand">
+          <a className="brand" href="#"><span className="brand-mark">T</span><span>TAI<span className="brand-period">.</span></span></a>
+          <small>Trusted Aggregation &amp; Intelligence</small>
         </div>
-      </section>
-
-      <section className="ai-secondary-section">
-        <div><div className="section-kicker">SMARTER DECISIONS</div><h2>Useful intelligence, at the right moment.</h2></div>
-        <p>Suppliers understand potential uses for their material. Buyers understand how compatible available supply is with their requirement.</p>
-      </section>
-
-      <footer className="landing-footer">
-        <a className="brand" href="#"><span className="brand-mark">R</span><span>re-watt<span className="brand-period">.</span></span></a>
-        <span>Turning scattered supply into shared opportunity.</span><span>© 2026 Re-Watt Energy</span>
+        <span className="lp-footer-tagline">Small supplies. One market. Real demand.</span>
+        <span>© 2026 Re-Watt Energy</span>
       </footer>
 
       {props.showAuth && (
@@ -1121,12 +1112,12 @@ function RequirementDetailPage(props: {
       ? `${acceptedCount} supplier(s) accepted, ${pendingCount} pending${declinedCount ? `, ${declinedCount} declined` : ""}. The match confirms only when the backend receives all required acceptances.`
       : props.transactions.length > 0
         ? `${receiptPendingTransactions} transaction(s) need quantity confirmation, ${paymentPendingTransactions} await payment recording, and ${completedTransactions} are completed.`
-        : "The backend has confirmed the match. Transaction records will appear here after acceptance processing completes.";
+        : "The supplier has confirmed the match. Transaction records will appear here after acceptance processing completes.";
 
   return (
     <>
       <div className="detail-back">
-        <button className="text-button" onClick={props.onBack}>← Back to requirements</button>
+        <button className="text-button" onClick={props.onBack}>Back to requirements</button>
       </div>
       <PageHeading
         eyebrow="REQUIREMENT DETAIL"
@@ -1150,7 +1141,7 @@ function RequirementDetailPage(props: {
           <strong>{actionTitle}</strong>
           <p>{actionText}</p>
         </div>
-        {!match && <button className="button button-outline button-small" disabled={matching || props.busy} onClick={() => void props.refreshMatch(req.id)}>{matching ? "Checking..." : "Check backend again"}</button>}
+        {!match && <button className="button button-outline button-small" disabled={matching || props.busy} onClick={() => void props.refreshMatch(req.id)}>{matching ? "Checking..." : "Check for compatible supply"}</button>}
         {match && props.transactions.length > 0 && <button className="button button-outline button-small" onClick={props.onGoToTransactions}>Open transactions</button>}
       </section>
 
@@ -1179,7 +1170,7 @@ function RequirementDetailPage(props: {
             <span className="status-searching-icon">⌕</span>
             <div>
               <strong>{matching ? "TAI is looking for compatible supply" : "TAI is still looking for compatible supply"}</strong>
-              <p>{matching ? "TAI is checking the existing marketplace supply now." : "When compatible supply is available, use Check backend again to refresh this requirement from the matching API."}</p>
+              <p>{matching ? "TAI is checking the existing marketplace supply now." : "When compatible supply is available, use Check for compatible supply to refresh this requirement from the matching API."}</p>
             </div>
           </div>
         </section>
@@ -1310,7 +1301,11 @@ function RequirementDetailPage(props: {
                 <div><span>Declared</span><strong>{transaction.quantity_declared.toLocaleString()} {transaction.unit}</strong></div>
                 <div><span>Received</span><strong>{transaction.quantity_received == null ? "Awaiting confirmation" : `${transaction.quantity_received.toLocaleString()} ${transaction.unit}`}</strong></div>
                 <div><span>Price per unit</span><strong>{transaction.currency} {transaction.unit_price.toLocaleString()} / {transaction.unit}</strong></div>
+                <div><span>Subtotal</span><strong>{transaction.currency} {transaction.subtotal.toLocaleString()}</strong></div>
+                <div><span>Platform fee</span><strong>{transaction.currency} {transaction.platform_fee.toLocaleString()}</strong></div>
                 <div><span>Total</span><strong>{transaction.currency} {transaction.total.toLocaleString()}</strong></div>
+
+                {/* <div><span>Total</span><strong>{transaction.currency} {transaction.total.toLocaleString()}</strong></div> */}
                 <div><span>Payment</span><strong>{transaction.payments.length ? `${transaction.payments[0].method.replaceAll("_", " ")} · ${transaction.payments[0].status}` : "Not recorded"}</strong></div>
               </div>
               {transaction.quantity_received == null && (
@@ -1400,7 +1395,7 @@ function TransactionsPage(props: {
       <section className="transaction-card panel" key={transaction.id}>
         <div className="transaction-top"><div><span className="panel-kicker">TRANSACTION #{String(transaction.id).padStart(5, "0")}</span><h2>{transaction.material}</h2><p>{props.user.role === "buyer" ? `Supplier · ${transaction.supplier_name}` : `Buyer · ${transaction.buyer_name}`}</p></div><span className={`table-status ${transaction.status === "completed" ? "active-status" : "pending-status"}`}>{transaction.status.replaceAll("_", " ")}</span></div>
         <TransactionProgress status={transaction.status} />
-        <div className="transaction-details"><div><span>Declared amount</span><strong>{transaction.quantity_declared.toLocaleString()} {transaction.unit}</strong></div><div><span>Received amount</span><strong>{transaction.quantity_received == null ? "Awaiting confirmation" : `${transaction.quantity_received.toLocaleString()} ${transaction.unit}`}</strong></div><div><span>Price per unit</span><strong>{transaction.currency} {transaction.unit_price.toLocaleString()} / {transaction.unit}</strong></div><div><span>Total (incl. platform fee)</span><strong>{transaction.currency} {transaction.total.toLocaleString()}</strong></div><div><span>Payment</span><strong>{transaction.payments.length ? `${transaction.payments[0].method.replaceAll("_", " ")} · ${transaction.payments[0].status}` : "Not recorded"}</strong></div></div>
+        <div className="transaction-details"><div><span>Declared amount</span><strong>{transaction.quantity_declared.toLocaleString()} {transaction.unit}</strong></div><div><span>Received amount</span><strong>{transaction.quantity_received == null ? "Awaiting confirmation" : `${transaction.quantity_received.toLocaleString()} ${transaction.unit}`}</strong></div><div><span>Price per unit</span><strong>{transaction.currency} {transaction.unit_price.toLocaleString()} / {transaction.unit}</strong></div><div><span>Subtotal</span><strong>{transaction.currency} {transaction.subtotal.toLocaleString()}</strong></div><div><span>Platform fee</span><strong>{transaction.currency} {transaction.platform_fee.toLocaleString()}</strong></div><div><span>Total</span><strong>{transaction.currency} {transaction.total.toLocaleString()}</strong></div><div><span>Payment</span><strong>{transaction.payments.length ? `${transaction.payments[0].method.replaceAll("_", " ")} · ${transaction.payments[0].status}` : "Not recorded"}</strong></div></div>
         {props.user.role === "buyer" && transaction.quantity_received == null && <div className="transaction-actions"><label>Quantity received ({transaction.unit})<input type="number" min="0.01" step="0.01" value={quantities[transaction.id] || ""} onChange={(event) => setQuantities({ ...quantities, [transaction.id]: event.target.value })} /></label><button className="button button-dark" disabled={props.busy || !quantities[transaction.id]} onClick={() => props.confirmReceipt(transaction.id, Number(quantities[transaction.id]))}>Confirm receipt <span>↗</span></button></div>}
         {props.user.role === "buyer" && transaction.status === "payment_pending" && <div className="transaction-actions"><span className="field-help">After paying the supplier directly, record a payment reference.</span><button className="button button-dark" disabled={props.busy} onClick={() => props.recordPayment(transaction.id)}>Record payment reference</button></div>}
         {transaction.payments.filter((payment) => payment.status === "pending").map((payment) => (
